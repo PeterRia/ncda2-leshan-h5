@@ -1,0 +1,1866 @@
+
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>乐山文旅｜山水入画，烟火入心</title>
+  <style>
+    :root {
+      --ink: #08150C;
+      --ink-hover: #17281C;
+      --cream: #FDF5EB;
+      --paper: #FBF6EA;
+      --paper-deep: #EBE4DC;
+      --paper-soft: #F4F1EC;
+      --vermilion: #B84A2A;
+      --bamboo: #6F7D42;
+      --moss: #2F4B37;
+      --gold: #C79A55;
+      --stone-500: #81776D;
+      --stone-600: #62584F;
+      --stone-700: #403A34;
+      --stone-800: #28231E;
+      --stone-200: #E9E0D5;
+      --white: #fff;
+      --ease: cubic-bezier(0.25, 0.1, 0.25, 1);
+      --display: "Songti SC", "Noto Serif SC", "Source Han Serif SC", "STSong", Georgia, serif;
+      --body: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", system-ui, sans-serif;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { overflow-x: hidden; scroll-behavior: smooth; }
+    body {
+      font-family: var(--body);
+      color: var(--stone-800);
+      background: var(--cream);
+      -webkit-font-smoothing: antialiased;
+      text-rendering: geometricPrecision;
+    }
+    img, svg, canvas { display: block; }
+    button { font: inherit; cursor: pointer; border: none; background: none; color: inherit; }
+    a { color: inherit; text-decoration: none; }
+
+    .font-display { font-family: var(--display); }
+    .fade {
+      opacity: 0;
+      transform: translateY(24px);
+      filter: blur(8px);
+      transition: opacity 0.7s var(--ease), transform 0.7s var(--ease), filter 0.7s var(--ease);
+    }
+    .fade.visible { opacity: 1; transform: translateY(0); filter: blur(0); }
+
+    .btn-dark,
+    .btn-light {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 44px;
+      padding: 10px 20px;
+      border-radius: 12px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      transition: background 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+    }
+    .btn-dark { background: var(--ink); color: var(--white); }
+    .btn-dark:hover { background: var(--ink-hover); transform: translateY(-1px); }
+    .btn-light {
+      background: rgba(255,255,255,0.78);
+      color: var(--ink);
+      border: 1px solid rgba(233,224,213,0.9);
+      backdrop-filter: blur(10px);
+    }
+    .btn-light:hover { background: rgba(255,255,255,0.95); border-color: rgba(8,21,12,0.18); }
+
+    .hero {
+      position: relative;
+      min-height: 100vh;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      background: var(--white);
+    }
+    .hero-media {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      overflow: hidden;
+      transform: scale(1.08);
+      transform-origin: center;
+    }
+    .hero-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      animation: slow-boomerang 16s ease-in-out infinite alternate;
+    }
+    .hero-media::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(180deg, rgba(251,246,234,0.08), rgba(251,246,234,0.5) 62%, rgba(251,246,234,0.86)),
+        radial-gradient(circle at 50% 20%, rgba(255,255,255,0.58), transparent 36%),
+        linear-gradient(90deg, rgba(8,21,12,0.22), transparent 28%, transparent 72%, rgba(8,21,12,0.2));
+    }
+    @keyframes slow-boomerang {
+      from { transform: translate3d(-1.2%, -0.7%, 0) scale(1.02); }
+      to { transform: translate3d(1.2%, 0.9%, 0) scale(1.07); }
+    }
+
+    .hero-inner {
+      position: relative;
+      z-index: 2;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .navbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 20px;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: baseline;
+      gap: 10px;
+      color: var(--ink);
+    }
+    .brand-art {
+      font-family: var(--display);
+      font-size: 1.6rem;
+      line-height: 1;
+      letter-spacing: 0.08em;
+      text-shadow: 0 1px 0 rgba(255,255,255,0.7);
+    }
+    .brand-sub {
+      display: none;
+      font-size: 0.72rem;
+      color: var(--stone-600);
+      letter-spacing: 0.2em;
+      writing-mode: horizontal-tb;
+    }
+    .nav-links { display: none; gap: clamp(14px, 1.7vw, 26px); align-items: center; }
+    .nav-links a {
+      position: relative;
+      font-size: 0.875rem;
+      color: var(--stone-700);
+      transition: color 0.2s ease;
+    }
+    .nav-links a:hover,
+    .nav-links a.active { color: var(--ink); }
+    .nav-links a.active { font-weight: 650; }
+    .nav-links a.active .underbar {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -5px;
+      height: 2px;
+      border-radius: 99px;
+      background: var(--vermilion);
+    }
+    .nav-cta { display: none; }
+    .hamburger {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: rgba(255,255,255,0.72);
+      backdrop-filter: blur(12px);
+    }
+    .mobile-menu {
+      position: absolute;
+      top: 72px;
+      left: 16px;
+      right: 16px;
+      z-index: 30;
+      display: none;
+      flex-direction: column;
+      gap: 12px;
+      padding: 16px;
+      border-radius: 16px;
+      background: rgba(255,255,255,0.96);
+      box-shadow: 0 18px 50px rgba(8,21,12,0.16);
+      backdrop-filter: blur(14px);
+    }
+    .mobile-menu.open { display: flex; }
+    .mobile-menu a { padding: 7px 4px; font-size: 0.95rem; color: var(--stone-700); }
+
+    .hero-content {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      padding: 36px 20px 30px;
+    }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      color: var(--ink);
+      font-size: 0.78rem;
+      font-weight: 650;
+      letter-spacing: 0.26em;
+      text-transform: uppercase;
+      margin-bottom: 16px;
+    }
+    .eyebrow::before,
+    .eyebrow::after {
+      content: "";
+      width: 28px;
+      height: 1px;
+      background: color-mix(in srgb, var(--vermilion), transparent 22%);
+    }
+    .hero-title {
+      font-family: var(--display);
+      color: var(--ink);
+      font-size: clamp(2.55rem, 9.5vw, 4.5rem);
+      line-height: 1.06;
+      letter-spacing: 0.02em;
+      max-width: 960px;
+      text-wrap: pretty;
+    }
+    .hero-sub {
+      margin-top: 18px;
+      max-width: 520px;
+      color: var(--stone-700);
+      font-size: 0.98rem;
+      line-height: 1.78;
+    }
+    .hero-ctas {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-top: 26px;
+    }
+
+    .cards-row {
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      gap: 9px;
+      padding: 0 16px 38px;
+    }
+    .city-card {
+      width: min(88vw, 19rem);
+      padding: 16px;
+      border-radius: 16px;
+      background: rgba(255,255,255,0.92);
+      border: 1px solid rgba(255,255,255,0.72);
+      box-shadow: 0 18px 55px rgba(8,21,12,0.15);
+      backdrop-filter: blur(12px);
+    }
+    .city-card.outer { display: none; }
+    .city-card .card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+    .card-label { font-size: 0.82rem; font-weight: 750; color: var(--ink); }
+    .seal {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 38px;
+      min-height: 24px;
+      padding: 3px 8px;
+      border-radius: 9px;
+      background: rgba(184,74,42,0.1);
+      color: var(--vermilion);
+      font-size: 0.72rem;
+      font-weight: 750;
+    }
+    .mini-copy { color: var(--stone-600); font-size: 0.76rem; line-height: 1.55; }
+    .river-line { width: 100%; height: 54px; margin-top: 10px; }
+    .barset { display: flex; align-items: flex-end; gap: 4px; height: 50px; margin-top: 12px; }
+    .barset span { flex: 1; border-radius: 5px 5px 0 0; background: var(--stone-200); }
+    .months { display: flex; justify-content: space-between; margin-top: 7px; color: var(--stone-500); font-size: 0.64rem; }
+    .taste-list { display: grid; gap: 7px; margin-top: 12px; }
+    .taste-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; color: var(--stone-600); font-size: 0.75rem; }
+    .taste-row b { color: var(--stone-800); font-weight: 760; }
+
+    .section-cream {
+      background:
+        radial-gradient(circle at 15% 10%, rgba(184,74,42,0.06), transparent 28%),
+        linear-gradient(180deg, var(--cream), var(--paper));
+      padding: 58px 20px;
+    }
+    .container { width: min(100%, 1280px); margin: 0 auto; }
+    .story-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 40px;
+      align-items: center;
+    }
+    .section-kicker {
+      color: var(--vermilion);
+      font-size: 0.76rem;
+      font-weight: 800;
+      letter-spacing: 0.22em;
+      margin-bottom: 14px;
+    }
+    .section-title {
+      font-family: var(--display);
+      color: var(--ink);
+      font-size: clamp(1.7rem, 5vw, 2.45rem);
+      line-height: 1.28;
+      letter-spacing: 0.02em;
+      text-wrap: pretty;
+    }
+    .story-copy {
+      margin-top: 22px;
+      max-width: 680px;
+      color: var(--stone-700);
+      font-family: var(--display);
+      font-size: clamp(1.08rem, 2.5vw, 1.42rem);
+      line-height: 1.8;
+    }
+    .story-meta {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+      margin: 26px 0;
+      max-width: 620px;
+    }
+    .meta-chip {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-height: 44px;
+      padding: 10px 12px;
+      border-radius: 14px;
+      background: rgba(255,255,255,0.56);
+      border: 1px solid rgba(8,21,12,0.08);
+      color: var(--stone-700);
+      font-size: 0.88rem;
+    }
+    .meta-chip .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 99px;
+      background: var(--vermilion);
+      flex: 0 0 auto;
+    }
+    .story-photo {
+      width: min(100%, 24rem);
+      margin: 0 auto;
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 28px 70px rgba(8,21,12,0.16);
+      background: var(--paper-deep);
+    }
+    .story-photo img { width: 100%; aspect-ratio: 1 / 1; object-fit: cover; }
+
+    .atlas-lab {
+      margin-top: 54px;
+      padding: 18px;
+      border-radius: 24px;
+      background: rgba(255,255,255,0.48);
+      border: 1px solid rgba(8,21,12,0.08);
+      box-shadow: 0 24px 70px rgba(8,21,12,0.08);
+    }
+    .atlas-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 18px;
+      align-items: stretch;
+    }
+    .map-board {
+      position: relative;
+      min-height: 430px;
+      border-radius: 20px;
+      overflow: hidden;
+      background: url("assets/leshan-map-handbook.png") center bottom / cover;
+      color: var(--white);
+      isolation: isolate;
+    }
+    .map-board::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(125deg, rgba(8,21,12,0.64) 0%, rgba(8,21,12,0.42) 28%, transparent 58%),
+        linear-gradient(180deg, transparent 56%, rgba(8,21,12,0.08));
+      z-index: 0;
+    }
+    .map-title {
+      position: absolute;
+      left: 24px;
+      top: 24px;
+      z-index: 2;
+      max-width: 360px;
+      text-shadow: 0 2px 16px rgba(0,0,0,0.4);
+    }
+    .map-title h3 {
+      font-family: var(--display);
+      font-size: clamp(1.55rem, 4vw, 2.25rem);
+      line-height: 1.2;
+      margin-bottom: 12px;
+    }
+    .map-title p {
+      color: rgba(255,255,255,0.82);
+      font-size: 0.9rem;
+      line-height: 1.7;
+    }
+    .guide-card {
+      border-radius: 20px;
+      background: var(--paper-soft);
+      padding: 20px;
+      color: var(--stone-700);
+      border: 1px solid rgba(8,21,12,0.08);
+    }
+    .guide-card h3,
+    .journey-title,
+    .manual-card h3 {
+      color: var(--ink);
+      font-family: var(--display);
+      font-size: 1.5rem;
+      line-height: 1.25;
+    }
+    .guide-card p,
+    .manual-card p {
+      margin-top: 10px;
+      font-size: 0.93rem;
+      line-height: 1.75;
+    }
+    .layer-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin: 18px 0;
+    }
+    .layer-tab,
+    .route-tab,
+    .interest-chip,
+    .check-item {
+      min-height: 44px;
+      border-radius: 12px;
+      border: 1px solid rgba(8,21,12,0.08);
+      background: rgba(255,255,255,0.58);
+      color: var(--stone-700);
+      font-size: 0.86rem;
+      font-weight: 760;
+      transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+    }
+    .layer-tab.active,
+    .route-tab.active {
+      color: var(--white);
+      background: var(--ink);
+      border-color: var(--ink);
+    }
+    .layer-card {
+      min-height: 146px;
+      border-radius: 16px;
+      padding: 16px;
+      background: var(--white);
+      border: 1px solid rgba(8,21,12,0.08);
+    }
+    .layer-card h4 {
+      color: var(--ink);
+      font-size: 1rem;
+      margin-bottom: 8px;
+    }
+    .layer-card ul,
+    .route-steps,
+    .manual-list {
+      list-style: none;
+      display: grid;
+      gap: 8px;
+    }
+    .layer-card li,
+    .manual-list li {
+      position: relative;
+      padding-left: 18px;
+      color: var(--stone-700);
+      font-size: 0.88rem;
+      line-height: 1.6;
+    }
+    .layer-card li::before,
+    .manual-list li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0.68em;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--vermilion);
+    }
+
+    .journey-lab {
+      margin-top: 54px;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+      align-items: stretch;
+    }
+    .journey-copy {
+      position: relative;
+      overflow: hidden;
+      border-radius: 20px;
+      background:
+        linear-gradient(135deg, rgba(8,21,12,0.9), rgba(8,21,12,0.5) 52%, rgba(184,74,42,0.22)),
+        url("assets/leshan-route-brochure.png") center/cover;
+      color: rgba(255,255,255,0.72);
+      padding: 22px;
+      min-height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 24px;
+    }
+    .journey-copy::after {
+      content: "";
+      position: absolute;
+      inset: auto 18px 18px auto;
+      width: 132px;
+      height: 132px;
+      border-radius: 50%;
+      border: 1px solid rgba(253,245,235,0.2);
+      background: radial-gradient(circle, rgba(253,245,235,0.16), transparent 62%);
+      pointer-events: none;
+    }
+    .journey-copy > * { position: relative; z-index: 1; }
+    .journey-copy .section-kicker { color: var(--gold); }
+    .journey-copy .journey-title { color: var(--white); }
+    .journey-copy p { font-size: 0.94rem; line-height: 1.78; }
+    .journey-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .journey-tags span {
+      padding: 7px 10px;
+      border-radius: 999px;
+      background: rgba(253,245,235,0.08);
+      border: 1px solid rgba(253,245,235,0.14);
+      color: rgba(255,255,255,0.78);
+      font-size: 0.78rem;
+    }
+    .route-panel {
+      max-width: none;
+      border-radius: 18px;
+      background: rgba(255,255,255,0.62);
+      border: 1px solid rgba(8,21,12,0.08);
+      padding: 14px;
+    }
+    .route-tabs {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .route-tab {
+      padding: 0 10px;
+    }
+    .route-card {
+      border-radius: 14px;
+      background: var(--paper-soft);
+      padding: 18px;
+      color: var(--stone-700);
+      min-height: 260px;
+    }
+    .route-card-head {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      justify-content: space-between;
+      margin-bottom: 16px;
+    }
+    .route-card h3,
+    .season-card h3 {
+      color: var(--ink);
+      font-family: var(--display);
+      font-size: 1.35rem;
+      line-height: 1.25;
+    }
+    .route-card p { font-size: 0.9rem; line-height: 1.72; }
+    .route-steps { margin-top: 16px; }
+    .route-steps li {
+      display: grid;
+      grid-template-columns: 76px 1fr;
+      gap: 12px;
+      align-items: start;
+      padding: 12px;
+      border-radius: 14px;
+      background: rgba(255,255,255,0.68);
+      border: 1px solid rgba(8,21,12,0.06);
+    }
+    .step-time {
+      color: var(--vermilion);
+      font-weight: 850;
+      font-size: 0.78rem;
+      letter-spacing: 0.08em;
+    }
+    .step-place {
+      color: var(--ink);
+      font-weight: 820;
+      margin-bottom: 3px;
+    }
+    .copy-status {
+      min-height: 20px;
+      margin-top: 10px;
+      color: var(--moss);
+      font-size: 0.82rem;
+      font-weight: 750;
+    }
+
+    .season-section {
+      background:
+        linear-gradient(180deg, var(--paper), var(--cream)),
+        radial-gradient(circle at 85% 10%, rgba(199,154,85,0.12), transparent 30%);
+      padding: 58px 20px;
+    }
+    .season-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+      margin-top: 30px;
+    }
+    .season-panorama {
+      position: relative;
+      min-height: 520px;
+      border-radius: 24px;
+      overflow: hidden;
+      border: 1px solid rgba(8,21,12,0.08);
+      background: var(--ink);
+      box-shadow: 0 28px 80px rgba(8,21,12,0.12);
+      isolation: isolate;
+    }
+    .season-panorama img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transform: scale(1.01);
+    }
+    .season-panorama::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(90deg, rgba(8,21,12,0.82), rgba(8,21,12,0.34) 48%, rgba(8,21,12,0.74)),
+        linear-gradient(180deg, rgba(8,21,12,0.12), rgba(8,21,12,0.48));
+      z-index: 1;
+    }
+    .season-panels {
+      position: relative;
+      z-index: 2;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+      padding: 18px;
+      min-height: 520px;
+      align-content: end;
+    }
+    .season-panel {
+      border-radius: 18px;
+      padding: 16px;
+      background: rgba(253,245,235,0.12);
+      border: 1px solid rgba(253,245,235,0.18);
+      color: rgba(255,255,255,0.82);
+      backdrop-filter: blur(12px);
+    }
+    .season-panel h3 {
+      margin-top: 8px;
+      color: var(--white);
+      font-family: var(--display);
+      font-size: 1.28rem;
+      line-height: 1.25;
+    }
+    .season-panel p {
+      margin-top: 8px;
+      font-size: 0.9rem;
+      line-height: 1.65;
+    }
+    .season-card {
+      display: grid;
+      grid-template-columns: 96px 1fr;
+      gap: 14px;
+      min-height: 160px;
+      border-radius: 20px;
+      overflow: hidden;
+      background: rgba(255,255,255,0.62);
+      border: 1px solid rgba(8,21,12,0.08);
+    }
+    .season-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .season-info { padding: 16px 16px 16px 0; }
+    .season-label {
+      color: var(--vermilion);
+      font-size: 0.74rem;
+      font-weight: 850;
+      letter-spacing: 0.18em;
+      margin-bottom: 8px;
+    }
+    .season-card p {
+      margin-top: 8px;
+      color: var(--stone-700);
+      font-size: 0.9rem;
+      line-height: 1.65;
+    }
+
+    .manual-section {
+      padding: 58px 20px;
+      background:
+        radial-gradient(circle at 20% 20%, rgba(184,74,42,0.08), transparent 30%),
+        var(--cream);
+    }
+    .manual-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+      margin-top: 30px;
+    }
+    .manual-card {
+      border-radius: 20px;
+      background: rgba(255,255,255,0.62);
+      border: 1px solid rgba(8,21,12,0.08);
+      padding: 20px;
+    }
+    .manual-card.deep {
+      position: relative;
+      overflow: hidden;
+      background:
+        linear-gradient(135deg, rgba(8,21,12,0.94), rgba(8,21,12,0.6)),
+        url("assets/leshan-travel-kit.png") center/cover;
+      color: rgba(255,255,255,0.74);
+    }
+    .manual-card.deep > * { position: relative; z-index: 1; }
+    .manual-card.deep::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 82% 18%, rgba(199,154,85,0.24), transparent 30%);
+      pointer-events: none;
+    }
+    .manual-card.deep h3 { color: var(--white); }
+    .manual-card.deep p { color: rgba(255,255,255,0.74); }
+    .interest-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      margin: 18px 0;
+    }
+    .interest-chip,
+    .check-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 10px;
+      text-align: left;
+    }
+    .interest-chip input,
+    .check-item input {
+      accent-color: var(--vermilion);
+      width: 16px;
+      height: 16px;
+      flex: 0 0 auto;
+    }
+    .plan-output {
+      min-height: 124px;
+      border-radius: 16px;
+      background: rgba(253,245,235,0.08);
+      border: 1px solid rgba(253,245,235,0.12);
+      padding: 14px;
+      color: rgba(255,255,255,0.82);
+      font-size: 0.9rem;
+      line-height: 1.7;
+    }
+    .manual-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 16px;
+    }
+    .checklist {
+      display: grid;
+      gap: 9px;
+      margin-top: 18px;
+    }
+    .check-item.done {
+      background: rgba(111,125,66,0.12);
+      border-color: rgba(111,125,66,0.3);
+      color: var(--ink);
+    }
+    .check-summary {
+      margin-top: 16px;
+      color: var(--moss);
+      font-size: 0.86rem;
+      font-weight: 780;
+    }
+
+    .features-header {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 18px;
+      margin-bottom: 32px;
+    }
+    .features-header .section-title { max-width: 620px; }
+    .cards-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+    .feature-card {
+      position: relative;
+      aspect-ratio: 3 / 4;
+      border-radius: 18px;
+      overflow: hidden;
+      min-height: 360px;
+    }
+    .feature-card img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.7s var(--ease);
+    }
+    .feature-card:hover img { transform: scale(1.04); }
+    .feature-card .overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(8,21,12,0.82), rgba(8,21,12,0.24) 54%, rgba(8,21,12,0.02));
+    }
+    .feature-top,
+    .feature-bottom {
+      position: absolute;
+      left: 20px;
+      right: 20px;
+      z-index: 2;
+      color: var(--white);
+    }
+    .feature-top {
+      top: 20px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.9rem;
+      font-weight: 750;
+    }
+    .feature-bottom { bottom: 20px; }
+    .feature-bottom h3 {
+      font-family: var(--display);
+      font-size: 1.45rem;
+      line-height: 1.22;
+      margin-bottom: 8px;
+    }
+    .feature-bottom p {
+      color: rgba(255,255,255,0.82);
+      font-size: 0.92rem;
+      line-height: 1.55;
+    }
+
+    .food-atlas {
+      margin-top: 58px;
+      padding: 18px;
+      border-radius: 26px;
+      background:
+        radial-gradient(circle at 12% 0%, rgba(184,74,42,0.12), transparent 30%),
+        rgba(255,255,255,0.5);
+      border: 1px solid rgba(8,21,12,0.08);
+      box-shadow: 0 26px 80px rgba(8,21,12,0.09);
+    }
+    .food-head {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+      align-items: end;
+      margin-bottom: 18px;
+    }
+    .food-head p {
+      max-width: 680px;
+      color: var(--stone-700);
+      font-size: 0.94rem;
+      line-height: 1.78;
+    }
+    .food-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+    .food-card {
+      position: relative;
+      min-height: 260px;
+      border-radius: 20px;
+      overflow: hidden;
+      background: var(--ink);
+      color: var(--white);
+      isolation: isolate;
+    }
+    .food-card.featured { min-height: 420px; }
+    .food-card img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transform: scale(1.01);
+      transition: transform 0.75s var(--ease);
+    }
+    .food-card:hover img { transform: scale(1.055); }
+    .food-card::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      background:
+        linear-gradient(180deg, rgba(8,21,12,0.08), rgba(8,21,12,0.82)),
+        linear-gradient(105deg, rgba(8,21,12,0.56), transparent 55%);
+    }
+    .food-copy {
+      position: absolute;
+      inset: auto 18px 18px 18px;
+      z-index: 2;
+    }
+    .food-copy .label {
+      display: inline-flex;
+      align-items: center;
+      min-height: 28px;
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: rgba(253,245,235,0.16);
+      border: 1px solid rgba(253,245,235,0.18);
+      color: rgba(255,255,255,0.86);
+      font-size: 0.72rem;
+      font-weight: 850;
+      letter-spacing: 0.16em;
+    }
+    .food-copy h3 {
+      margin-top: 12px;
+      font-family: var(--display);
+      font-size: clamp(1.35rem, 4vw, 2rem);
+      line-height: 1.18;
+    }
+    .food-copy p {
+      margin-top: 8px;
+      max-width: 520px;
+      color: rgba(255,255,255,0.8);
+      font-size: 0.9rem;
+      line-height: 1.62;
+    }
+    .food-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 14px;
+    }
+    .food-meta span {
+      padding: 6px 9px;
+      border-radius: 999px;
+      background: rgba(253,245,235,0.1);
+      border: 1px solid rgba(253,245,235,0.14);
+      color: rgba(255,255,255,0.72);
+      font-size: 0.74rem;
+    }
+    .food-rhythm {
+      margin-top: 14px;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+    .food-rhythm article {
+      min-height: 112px;
+      border-radius: 18px;
+      padding: 16px;
+      background: rgba(253,245,235,0.62);
+      border: 1px solid rgba(8,21,12,0.08);
+      color: var(--stone-700);
+    }
+    .food-rhythm b {
+      display: block;
+      color: var(--vermilion);
+      font-size: 0.76rem;
+      letter-spacing: 0.16em;
+      margin-bottom: 8px;
+    }
+    .food-rhythm h4 {
+      color: var(--ink);
+      font-family: var(--display);
+      font-size: 1.18rem;
+      line-height: 1.25;
+      margin-bottom: 6px;
+    }
+    .food-rhythm p {
+      font-size: 0.86rem;
+      line-height: 1.62;
+    }
+
+    .footer-band {
+      position: relative;
+      overflow: hidden;
+      background:
+        linear-gradient(180deg, rgba(8,21,12,0.9), rgba(8,21,12,0.98)),
+        url("assets/leshan-night-food.png") center/cover;
+      color: rgba(255,255,255,0.74);
+      padding: 58px 20px 28px;
+    }
+    .footer-band::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(circle at 18% 20%, rgba(199,154,85,0.16), transparent 28%),
+        radial-gradient(circle at 80% 10%, rgba(184,74,42,0.15), transparent 30%);
+      pointer-events: none;
+    }
+    .footer-inner {
+      position: relative;
+      z-index: 1;
+      width: min(100%, 1280px);
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 28px;
+    }
+    .footer-mark {
+      color: var(--white);
+      font-family: var(--display);
+      font-size: clamp(2.8rem, 10vw, 6.5rem);
+      line-height: 0.95;
+      letter-spacing: 0.12em;
+    }
+    .footer-note {
+      max-width: 520px;
+      margin-top: 18px;
+      font-size: 0.95rem;
+      line-height: 1.75;
+    }
+    .footer-links {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 18px;
+    }
+    .footer-column h4 {
+      color: var(--white);
+      font-size: 0.9rem;
+      margin-bottom: 12px;
+    }
+    .footer-column a,
+    .footer-column span {
+      display: block;
+      color: rgba(255,255,255,0.66);
+      font-size: 0.86rem;
+      line-height: 2;
+    }
+    .footer-cta {
+      border-radius: 20px;
+      padding: 18px;
+      background: rgba(253,245,235,0.08);
+      border: 1px solid rgba(253,245,235,0.14);
+    }
+    .footer-cta p {
+      margin-bottom: 14px;
+      font-size: 0.9rem;
+      line-height: 1.7;
+    }
+    .footer-bottom {
+      position: relative;
+      z-index: 1;
+      width: min(100%, 1280px);
+      margin: 34px auto 0;
+      padding-top: 18px;
+      border-top: 1px solid rgba(255,255,255,0.12);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      color: rgba(255,255,255,0.48);
+      font-size: 0.78rem;
+    }
+
+    @media (min-width: 560px) {
+      .hero-ctas { flex-direction: row; }
+      .brand-sub { display: inline; }
+      .cards-row { gap: 16px; }
+      .city-card.outer { display: block; width: 16rem; }
+      .city-card.center { width: 18rem; }
+      .story-meta { grid-template-columns: repeat(3, 1fr); }
+      .cards-grid { grid-template-columns: repeat(2, 1fr); }
+      .food-rhythm { grid-template-columns: repeat(3, 1fr); }
+      .route-tabs { grid-template-columns: repeat(5, 1fr); }
+      .route-card-head { flex-direction: row; align-items: center; }
+      .manual-actions { flex-direction: row; }
+      .season-panels { grid-template-columns: repeat(2, 1fr); align-content: end; }
+    }
+    @media (min-width: 768px) {
+      .navbar { padding: 20px 40px; }
+      .nav-links { display: flex; }
+      .nav-cta { display: inline-flex; }
+      .hamburger { display: none; }
+      .hero-content { padding: 56px 40px 42px; }
+      .hero-title { font-size: clamp(4.1rem, 7vw, 6.1rem); max-width: 1080px; }
+      .hero-sub { font-size: 1.05rem; }
+      .section-cream { padding: 76px 40px; }
+      .season-section,
+      .manual-section { padding: 76px 40px; }
+      .story-grid { grid-template-columns: minmax(0, 3fr) minmax(300px, 2fr); gap: 64px; }
+      .features-header { flex-direction: row; align-items: center; }
+      .food-head { grid-template-columns: minmax(0, 0.72fr) minmax(320px, 0.55fr); }
+      .food-grid {
+        grid-template-columns: minmax(0, 1.12fr) repeat(2, minmax(0, 0.78fr));
+        grid-auto-rows: 260px;
+      }
+      .food-card.featured {
+        grid-row: span 2;
+        min-height: auto;
+      }
+      .atlas-grid { grid-template-columns: minmax(0, 1.25fr) minmax(320px, 0.75fr); }
+      .journey-lab { grid-template-columns: minmax(260px, 0.55fr) minmax(0, 1fr); }
+      .manual-grid { grid-template-columns: minmax(0, 1.15fr) minmax(320px, 0.85fr); }
+      .footer-inner { grid-template-columns: minmax(0, 1fr) minmax(360px, 0.8fr); align-items: start; }
+      .footer-bottom { flex-direction: row; justify-content: space-between; }
+    }
+    @media (min-width: 1024px) {
+      .navbar { padding: 20px 64px; }
+      .hero-title { font-size: 5.8rem; }
+      .cards-row { padding-bottom: 44px; }
+      .city-card.outer { width: 18rem; }
+      .city-card.center { width: 20rem; }
+      .section-cream { padding: 88px 80px; }
+      .season-section,
+      .manual-section { padding: 88px 80px; }
+      .cards-grid { grid-template-columns: repeat(4, 1fr); }
+      .season-panorama { min-height: 620px; }
+      .season-panels { grid-template-columns: repeat(4, 1fr); padding: 24px; }
+    }
+  </style>
+</head>
+<body>
+  <section class="hero" id="top">
+    <div class="hero-media" aria-hidden="true">
+      <img src="assets/leshan-hero.png" alt="" />
+    </div>
+
+    <div class="hero-inner">
+      <nav class="navbar fade" data-immediate aria-label="主导航">
+        <a class="brand" href="#top" aria-label="返回乐山文旅首页">
+          <span class="brand-art">乐山</span>
+          <span class="brand-sub">山水入画</span>
+        </a>
+        <div class="nav-links">
+          <a href="#top" class="active">首页<span class="underbar"></span></a>
+          <a href="#story">嘉州气韵</a>
+          <a href="#features">必游风物</a>
+          <a href="#food">乐山美食</a>
+          <a href="#map">地图手册</a>
+          <a href="#route">游线灵感</a>
+          <a href="#manual">行前手册</a>
+        </div>
+        <a href="#route" class="btn-dark nav-cta">规划一程</a>
+        <button class="hamburger" id="hamburger" aria-label="打开菜单" aria-expanded="false">
+          <svg id="ic-menu" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#08150C" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+          <svg id="ic-x" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#08150C" stroke-width="2" stroke-linecap="round" style="display:none"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+        <div class="mobile-menu" id="mobile-menu">
+          <a href="#top">首页</a>
+          <a href="#story">嘉州气韵</a>
+          <a href="#features">必游风物</a>
+          <a href="#food">乐山美食</a>
+          <a href="#map">地图手册</a>
+          <a href="#route">游线灵感</a>
+          <a href="#manual">行前手册</a>
+          <a href="#route" class="btn-dark">规划一程</a>
+        </div>
+      </nav>
+
+      <div class="hero-content">
+        <div class="eyebrow fade" data-immediate data-delay="70">嘉州山水</div>
+        <h1 class="hero-title fade" data-immediate data-delay="110">一座城，把山水、佛光与人间烟火都留给你</h1>
+        <p class="hero-sub fade" data-immediate data-delay="250">从三江汇流处望见大佛，从茶馆竹椅间听见嘉州，从一碗跷脚牛肉的热气里，走进乐山的慢生活。</p>
+        <div class="hero-ctas fade" data-immediate data-delay="400">
+          <a class="btn-light" href="#features" aria-label="查看乐山必游风物">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="#08150C" stroke="#08150C" stroke-width="2" stroke-linejoin="round"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+            查看风物
+          </a>
+          <a class="btn-dark" href="#route" aria-label="查看乐山游线灵感">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3z"/><path d="M9 3v15"/><path d="M15 6v15"/></svg>
+            开始慢游
+          </a>
+        </div>
+      </div>
+
+      <div class="cards-row" aria-label="乐山城市信息">
+        <article class="city-card outer fade" data-immediate data-delay="550">
+          <div class="card-head">
+            <span class="card-label">大佛江岸</span>
+            <span class="seal">晨光</span>
+          </div>
+          <p class="mini-copy">三江在城前汇流，崖壁与佛像把山水尺度轻轻放大。</p>
+          <svg class="river-line" viewBox="0 0 240 70" preserveAspectRatio="none" aria-hidden="true">
+            <defs>
+              <linearGradient id="riverfill" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#6F7D42" stop-opacity="0.36"/>
+                <stop offset="100%" stop-color="#6F7D42" stop-opacity="0"/>
+              </linearGradient>
+            </defs>
+            <polygon points="0,56 38,48 75,52 118,34 158,40 198,22 240,28 240,70 0,70" fill="url(#riverfill)"/>
+            <polyline points="0,56 38,48 75,52 118,34 158,40 198,22 240,28" fill="none" stroke="#6F7D42" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <div class="months"><span>岷江</span><span>青衣江</span><span>大渡河</span><span>嘉州</span></div>
+        </article>
+
+        <article class="city-card center fade" data-immediate data-delay="650">
+          <div class="card-head">
+            <span class="card-label">烟火食味</span>
+            <span class="seal">热气</span>
+          </div>
+          <div class="taste-list">
+            <div class="taste-row"><span>钵钵鸡</span><b>冷吃</b></div>
+            <div class="taste-row"><span>油炸串串</span><b>夜摊</b></div>
+            <div class="taste-row"><span>豆腐脑</span><b>清晨</b></div>
+            <div class="taste-row"><span>跷脚牛肉</span><b>苏稽</b></div>
+            <div class="taste-row"><span>甜皮鸭</span><b>嘉州</b></div>
+            <div class="taste-row"><span>麻辣烫</span><b>入夜</b></div>
+          </div>
+          <div class="barset" id="taste-bars"></div>
+        </article>
+
+        <article class="city-card outer fade" data-immediate data-delay="750">
+          <div class="card-head">
+            <span class="card-label">非遗脉络</span>
+            <span class="seal">手作</span>
+          </div>
+          <p class="mini-copy">茶汤、竹编、木刻纹样与老街秩序，构成可触摸的城市记忆。</p>
+          <div class="barset" id="craft-bars"></div>
+          <div class="months"><span>器物</span><span>茶事</span><span>街巷</span><span>庙会</span></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-cream" id="story">
+    <div class="container story-grid">
+      <div>
+        <div class="section-kicker fade">城市气韵</div>
+        <h2 class="section-title fade">不是路过一处景点，而是住进一段山水日常</h2>
+        <p class="story-copy fade" data-delay="130">乐山的美感不急着抵达。它在大佛脚下的江风里，在老城茶馆的竹椅声里，在夜色升起后仍然滚烫的街巷里。历史感与烟火气并不相冲，它们在嘉州的坡道、码头与饭桌上相互照亮。</p>
+        <div class="story-meta fade" data-delay="220">
+          <div class="meta-chip"><span class="dot"></span><span>山水：江、佛、城同框</span></div>
+          <div class="meta-chip"><span class="dot"></span><span>非遗：手作与茶事可体验</span></div>
+          <div class="meta-chip"><span class="dot"></span><span>烟火：从清晨吃到入夜</span></div>
+        </div>
+        <a class="btn-dark fade" data-delay="320" href="#features">
+          进入乐山风物
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+        </a>
+      </div>
+      <div class="story-photo fade" data-delay="160">
+        <img src="assets/leshan-river-life.png" alt="乐山嘉州老城江边茶馆与烟火街巷" />
+      </div>
+    </div>
+  </section>
+
+  <section class="section-cream" id="features">
+    <div class="container">
+      <div class="features-header">
+        <div>
+          <div class="section-kicker fade">必游风物</div>
+          <h2 class="section-title fade">从大佛到街巷，把乐山的四种气质收入行程</h2>
+        </div>
+        <a class="btn-dark fade" data-delay="100" href="#route">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="#fff" stroke="#fff" stroke-width="2" stroke-linejoin="round"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+          看游线
+        </a>
+      </div>
+
+      <div class="cards-grid">
+        <article class="feature-card fade" data-delay="50">
+          <img src="assets/leshan-buddha-card.png" alt="清晨水汽中的乐山大佛与崖壁栈道" />
+          <div class="overlay"></div>
+          <div class="feature-top">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18"/><path d="M7 21V9l5-6 5 6v12"/><path d="M9 13h6"/></svg>
+            世界遗产
+          </div>
+          <div class="feature-bottom">
+            <h3>大佛临江</h3>
+            <p>在崖壁、江声与晨雾之间，重新感受乐山的时间尺度。</p>
+          </div>
+        </article>
+
+        <article class="feature-card fade" data-delay="150">
+          <img src="assets/leshan-emei-card.png" alt="峨眉山云海与金顶晨光" />
+          <div class="overlay"></div>
+          <div class="feature-top">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20l7-14 4 8 3-5 4 11z"/></svg>
+            山色云海
+          </div>
+          <div class="feature-bottom">
+            <h3>峨眉入云</h3>
+            <p>云海、松风与寺院屋檐，让山水从壮阔转向清寂。</p>
+          </div>
+        </article>
+
+        <article class="feature-card fade" data-delay="250">
+          <img src="assets/leshan-craft-card.png" alt="乐山非遗手作、竹编、茶汤与器物细节" />
+          <div class="overlay"></div>
+          <div class="feature-top">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.7 5.2L19 10l-5.3 1.8L12 17l-1.7-5.2L5 10l5.3-1.8z"/></svg>
+            非遗手作
+          </div>
+          <div class="feature-bottom">
+            <h3>可触摸的嘉州</h3>
+            <p>在竹编、茶汤与器物纹样里，读到乐山更细密的历史。</p>
+          </div>
+        </article>
+
+        <article class="feature-card fade" data-delay="350">
+          <img src="assets/leshan-suji-food-card.png" alt="乐山苏稽古镇跷脚牛肉与夜色烟火" />
+          <div class="overlay"></div>
+          <div class="feature-top">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 3v7a4 4 0 0 0 8 0V3"/><path d="M8 3v18"/><path d="M19 3v18"/><path d="M16 3h6"/></svg>
+            烟火食味
+          </div>
+          <div class="feature-bottom">
+            <h3>苏稽热汤</h3>
+            <p>跷脚牛肉、甜皮鸭与夜市灯火，把城市热度端上桌。</p>
+          </div>
+        </article>
+      </div>
+
+      <div class="food-atlas fade" data-delay="180" id="food">
+        <div class="food-head">
+          <div>
+            <div class="section-kicker">嘉州食味图鉴</div>
+            <h2 class="section-title">从早到夜，乐山把一座城的热气端上桌</h2>
+          </div>
+          <p>乐山美食不只是“吃什么”，更是旅行节奏：清晨一碗豆腐脑打开老城，午后甜皮鸭和钵钵鸡适合边走边停，入夜再把油炸串串、麻辣烫和苏稽跷脚牛肉放进街巷灯火里。</p>
+        </div>
+
+        <div class="food-grid" aria-label="乐山美食摄影图鉴">
+          <article class="food-card featured">
+            <img src="assets/leshan-bobo-chicken.png" alt="乐山钵钵鸡红油竹签与街巷小店" />
+            <div class="food-copy">
+              <span class="label">冷吃主角</span>
+              <h3>钵钵鸡，把红油香气留在竹签之间</h3>
+              <p>藤椒、红油、芝麻与竹签串串，是乐山街巷最有辨识度的冷吃节奏。适合午后或傍晚慢慢挑，越吃越能读懂这座城的麻辣分寸。</p>
+              <div class="food-meta"><span>红油</span><span>藤椒</span><span>竹签串串</span></div>
+            </div>
+          </article>
+
+          <article class="food-card">
+            <img src="assets/leshan-fried-skewers.png" alt="乐山油炸串串、土豆、藕片与辣椒面" />
+            <div class="food-copy">
+              <span class="label">夜摊热香</span>
+              <h3>油炸</h3>
+              <p>土豆、藕片、豆皮和小串出锅后裹上辣椒面，适合沿着老城夜色边走边吃。</p>
+              <div class="food-meta"><span>酥脆</span><span>辣椒面</span></div>
+            </div>
+          </article>
+
+          <article class="food-card">
+            <img src="assets/leshan-tofu-pudding.png" alt="乐山豆腐脑、红油臊子与酥黄豆" />
+            <div class="food-copy">
+              <span class="label">清晨第一碗</span>
+              <h3>豆腐脑</h3>
+              <p>红油、臊子、酥黄豆和葱花把柔软豆花撑出层次，适合作为老城散步的起点。</p>
+              <div class="food-meta"><span>早餐</span><span>红油臊子</span></div>
+            </div>
+          </article>
+
+          <article class="food-card">
+            <img src="assets/leshan-qiaojiao-beef.png" alt="苏稽跷脚牛肉热汤、牛杂与香菜" />
+            <div class="food-copy">
+              <span class="label">苏稽热汤</span>
+              <h3>跷脚牛肉</h3>
+              <p>一锅清汤接住牛肉和牛杂的鲜，香菜、蘸碟和竹椅把苏稽的午后变得松弛。</p>
+              <div class="food-meta"><span>热汤</span><span>牛杂</span></div>
+            </div>
+          </article>
+
+          <article class="food-card">
+            <img src="assets/leshan-sweet-skin-duck.png" alt="乐山甜皮鸭焦糖色脆皮与蘸料" />
+            <div class="food-copy">
+              <span class="label">嘉州卤香</span>
+              <h3>甜皮鸭</h3>
+              <p>焦糖色脆皮带一点甜香，适合切一份带走，也适合成为夜食路线的收束。</p>
+              <div class="food-meta"><span>脆皮</span><span>甜咸</span></div>
+            </div>
+          </article>
+
+          <article class="food-card">
+            <img src="assets/leshan-malatang.png" alt="乐山麻辣烫红汤串串与夜市灯火" />
+            <div class="food-copy">
+              <span class="label">入夜红汤</span>
+              <h3>麻辣烫</h3>
+              <p>红汤翻滚，串串、豆皮、蔬菜与丸子一起下锅，是夜晚最直接的城市温度。</p>
+              <div class="food-meta"><span>红汤</span><span>夜市</span></div>
+            </div>
+          </article>
+        </div>
+
+        <div class="food-rhythm" aria-label="乐山美食时间建议">
+          <article>
+            <b>早</b>
+            <h4>豆腐脑开场</h4>
+            <p>先用一碗热豆腐脑稳定胃口，再去江边或老城坡道走一段。</p>
+          </article>
+          <article>
+            <b>午</b>
+            <h4>跷脚牛肉与钵钵鸡</h4>
+            <p>午餐给苏稽热汤，午后把钵钵鸡当作可以慢慢挑的街巷停顿。</p>
+          </article>
+          <article>
+            <b>夜</b>
+            <h4>甜皮鸭、油炸、麻辣烫</h4>
+            <p>夜色亮起后从甜皮鸭到油炸，再用一锅麻辣烫收住乐山的烟火气。</p>
+          </article>
+        </div>
+      </div>
+
+      <div class="atlas-lab fade" data-delay="180" id="map">
+        <div class="atlas-grid">
+          <div class="map-board" aria-label="乐山旅行地图手册">
+            <div class="map-title">
+              <h3>嘉州地图手册</h3>
+              <p>以三江为骨架，把大佛、峨眉、老城与苏稽串成一张可阅读的慢游地图。</p>
+            </div>
+          </div>
+          <div class="guide-card">
+            <div class="section-kicker">地图手册</div>
+            <h3>选择一层城市线索，看见不同的乐山</h3>
+            <p>地图不是把景点堆在一起，而是把“山水、街巷、非遗、食味”组织成可以行走的节奏。</p>
+            <div class="layer-tabs" role="tablist" aria-label="切换地图线索">
+              <button class="layer-tab active" type="button" data-layer="heritage" role="tab" aria-selected="true">世界遗产</button>
+              <button class="layer-tab" type="button" data-layer="craft" role="tab" aria-selected="false">非遗手作</button>
+              <button class="layer-tab" type="button" data-layer="mountain" role="tab" aria-selected="false">山城慢游</button>
+            </div>
+            <div class="layer-card" id="layer-card" role="tabpanel" aria-live="polite">
+              <h4>世界遗产线索</h4>
+              <ul>
+                <li>清晨先看大佛与三江同框，避开午后人潮。</li>
+                <li>午后回到嘉州老城，让江风、茶馆与坡道接住行程。</li>
+                <li>傍晚沿江边走，等城市灯火慢慢亮起来。</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="journey-lab fade" data-delay="260" id="route">
+        <div class="journey-copy">
+          <div>
+            <div class="section-kicker">游玩路线</div>
+            <h3 class="journey-title">把“必去”改成“值得停留”</h3>
+            <p>不同旅人需要不同节奏：第一次来要看城市名片，慢游的人要把茶馆、手作与夜市留进路线，亲子行则需要更短的步行和更稳定的补给点。</p>
+          </div>
+          <div class="journey-tags" aria-label="路线关键词">
+            <span>低压步行</span>
+            <span>江岸视角</span>
+            <span>非遗体验</span>
+            <span>乐山六味</span>
+          </div>
+        </div>
+        <div class="route-panel" aria-label="乐山游线灵感">
+          <div class="route-tabs" role="tablist" aria-label="选择游线">
+            <button class="route-tab active" type="button" data-route="day" role="tab" aria-selected="true">一日初见</button>
+            <button class="route-tab" type="button" data-route="slow" role="tab" aria-selected="false">两日慢游</button>
+            <button class="route-tab" type="button" data-route="deep" role="tab" aria-selected="false">三日深游</button>
+            <button class="route-tab" type="button" data-route="family" role="tab" aria-selected="false">亲子轻行</button>
+            <button class="route-tab" type="button" data-route="night" role="tab" aria-selected="false">入夜烟火</button>
+          </div>
+          <div class="route-card" id="route-card" role="tabpanel" aria-live="polite">
+            <div class="route-card-head">
+              <div>
+                <h3>大佛江岸线</h3>
+                <p>适合第一次抵达乐山，用一天看见城市最清晰的山水骨架。</p>
+              </div>
+              <button class="btn-dark" type="button" id="copy-route">复制路线</button>
+            </div>
+            <ul class="route-steps">
+              <li><span class="step-time">上午</span><span><b class="step-place">大佛景区与三江口</b>先看崖壁、江面和佛像的整体关系。</span></li>
+              <li><span class="step-time">中午</span><span><b class="step-place">嘉州老城</b>用豆腐脑、甜皮鸭或钵钵鸡接住午间节奏。</span></li>
+              <li><span class="step-time">傍晚</span><span><b class="step-place">江边步道</b>等风、等灯、等城市从白天转入夜色。</span></li>
+            </ul>
+            <div class="copy-status" id="route-status" aria-live="polite"></div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <section class="season-section" id="season">
+    <div class="container">
+      <div class="features-header">
+        <div>
+          <div class="section-kicker fade">四时体验</div>
+          <h2 class="section-title fade">乐山的美，不只在一个季节抵达</h2>
+        </div>
+        <a class="btn-dark fade" data-delay="100" href="#manual">查看行前手册</a>
+      </div>
+
+      <div class="season-grid">
+        <div class="season-panorama fade" data-delay="50" aria-label="乐山四时慢游体验">
+          <img src="assets/leshan-four-seasons.png" alt="乐山四时慢游：春茶、夏江、秋色与冬雾" />
+          <div class="season-panels">
+            <article class="season-panel">
+              <div class="season-label">春</div>
+              <h3>茶香与手作</h3>
+              <p>上午留给茶汤与竹编，下午让老街光线慢慢落在器物上。</p>
+            </article>
+            <article class="season-panel">
+              <div class="season-label">夏</div>
+              <h3>江风与夜食</h3>
+              <p>白天躲开强光，傍晚沿江散步，夜里把油炸、麻辣烫和跷脚牛肉作为主线。</p>
+            </article>
+            <article class="season-panel">
+              <div class="season-label">秋</div>
+              <h3>晨雾与山色</h3>
+              <p>秋日光线更稳，适合拍江岸、大佛与城门坡道的层次。</p>
+            </article>
+            <article class="season-panel">
+              <div class="season-label">冬</div>
+              <h3>云海与清寂</h3>
+              <p>把行程放慢，峨眉的云、寺院的檐和一碗回城后的跷脚牛肉更有记忆点。</p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="manual-section" id="manual">
+    <div class="container">
+      <div>
+        <div class="section-kicker fade">行前手册</div>
+        <h2 class="section-title fade">把地图、路线和清单放进一张出发前的卡片</h2>
+      </div>
+
+      <div class="manual-grid">
+        <article class="manual-card deep fade" data-delay="80">
+          <h3>生成你的乐山手册</h3>
+          <p>选择这趟旅行最想靠近的内容，页面会整理成一段可复制的中文行程摘要。</p>
+          <div class="interest-grid" aria-label="选择旅行兴趣">
+            <label class="interest-chip"><input type="checkbox" value="世界遗产" checked />世界遗产</label>
+            <label class="interest-chip"><input type="checkbox" value="烟火美食" checked />烟火美食</label>
+            <label class="interest-chip"><input type="checkbox" value="非遗手作" />非遗手作</label>
+            <label class="interest-chip"><input type="checkbox" value="峨眉云海" />峨眉云海</label>
+          </div>
+          <div class="plan-output" id="plan-output">我想用一天初见乐山：上午看大佛与三江口，中午进入嘉州老城，下午用钵钵鸡和甜皮鸭边走边停，夜里把油炸、麻辣烫与跷脚牛肉放进烟火路线，清晨再补一碗豆腐脑。</div>
+          <div class="manual-actions">
+            <button class="btn-light" type="button" id="build-plan">重整手册</button>
+            <button class="btn-dark" type="button" id="copy-plan">复制手册</button>
+          </div>
+          <div class="copy-status" id="plan-status" aria-live="polite"></div>
+        </article>
+
+        <article class="manual-card fade" data-delay="160">
+          <h3>出发前检查</h3>
+          <p>把这些小事提前处理好，落地后的时间就能更多留给山水和街巷。</p>
+          <div class="checklist" aria-label="出发前检查清单">
+            <label class="check-item"><input type="checkbox" />确认大佛与峨眉的当日开放信息</label>
+            <label class="check-item"><input type="checkbox" />预留江边散步和茶馆停留时间</label>
+            <label class="check-item"><input type="checkbox" />把钵钵鸡、油炸、豆腐脑、跷脚牛肉、甜皮鸭、麻辣烫按时段排序</label>
+            <label class="check-item"><input type="checkbox" />准备防滑鞋、雨具和轻便外套</label>
+            <label class="check-item"><input type="checkbox" />给非遗体验留出预约余量</label>
+          </div>
+          <div class="check-summary" id="check-summary">已完成 0 项，建议至少完成 3 项再出发。</div>
+          <ul class="manual-list" aria-label="手册提示">
+            <li>如果只停留一天，优先选择大佛江岸线，不要把峨眉强塞进行程。</li>
+            <li>如果带老人或孩子，把“茶馆休息点”和“不辣餐食”当作路线节点，而不是备选项。</li>
+            <li>如果重视拍照，清晨和傍晚比正午更适合呈现乐山质感。</li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer-band">
+    <div class="footer-inner">
+      <div>
+        <div class="footer-mark">乐山</div>
+        <p class="footer-note">山水有形，烟火有味。把大佛、峨眉、嘉州老城、非遗日常与钵钵鸡、油炸、豆腐脑、跷脚牛肉、甜皮鸭、麻辣烫这些乐山味道，放进一趟从容的旅程。</p>
+      </div>
+      <div class="footer-links" aria-label="页脚导航">
+        <div class="footer-column">
+          <h4>继续浏览</h4>
+          <a href="#story">嘉州气韵</a>
+          <a href="#features">必游风物</a>
+          <a href="#food">乐山美食</a>
+          <a href="#map">地图手册</a>
+          <a href="#route">游线灵感</a>
+        </div>
+        <div class="footer-column">
+          <h4>旅行提示</h4>
+          <span>慢游优先</span>
+          <span>早晚拍摄</span>
+          <span>江边停留</span>
+          <span>豆腐脑 / 钵钵鸡 / 油炸</span>
+          <span>跷脚牛肉 / 甜皮鸭 / 麻辣烫</span>
+        </div>
+      </div>
+      <div class="footer-cta">
+        <p>保留这张中文手册，抵达乐山后按天气、人流、体力和食味清单重新调整节奏。</p>
+        <a class="btn-light" href="#manual">回到行前手册</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>乐山文旅简介页</span>
+      <span>山水入画，烟火入心</span>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var immediate = document.querySelectorAll('.fade[data-immediate]');
+      immediate.forEach(function (el) {
+        var d = parseInt(el.getAttribute('data-delay') || '0', 10);
+        setTimeout(function () { el.classList.add('visible'); }, 80 + d);
+      });
+
+      var scrollEls = Array.prototype.slice.call(document.querySelectorAll('.fade:not([data-immediate])'));
+      if ('IntersectionObserver' in window) {
+        var io = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              var el = entry.target;
+              var d = parseInt(el.getAttribute('data-delay') || '0', 10);
+              setTimeout(function () { el.classList.add('visible'); }, d);
+              io.unobserve(el);
+            }
+          });
+        }, { rootMargin: '-60px', threshold: 0.01 });
+        scrollEls.forEach(function (el) { io.observe(el); });
+      } else {
+        scrollEls.forEach(function (el) { el.classList.add('visible'); });
+      }
+    })();
+
+    (function () {
+      function buildBars(id, heights, accentIndex, accentColor, baseColor) {
+        var wrap = document.getElementById(id);
+        if (!wrap) return;
+        heights.forEach(function (height, index) {
+          var bar = document.createElement('span');
+          bar.style.height = height + '%';
+          bar.style.background = index === accentIndex ? accentColor : baseColor;
+          wrap.appendChild(bar);
+        });
+      }
+      buildBars('taste-bars', [42, 58, 72, 66, 92, 70, 54, 82, 76, 64, 86, 68], 4, '#B84A2A', '#D8CEC1');
+      buildBars('craft-bars', [36, 48, 60, 76, 54, 88, 66, 72, 58, 80, 62, 70], 5, '#08150C', '#E0D6CA');
+    })();
+
+    (function () {
+      var btn = document.getElementById('hamburger');
+      var menu = document.getElementById('mobile-menu');
+      var icMenu = document.getElementById('ic-menu');
+      var icX = document.getElementById('ic-x');
+      if (!btn || !menu) return;
+      btn.addEventListener('click', function () {
+        var open = menu.classList.toggle('open');
+        btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+        icMenu.style.display = open ? 'none' : 'block';
+        icX.style.display = open ? 'block' : 'none';
+      });
+      menu.querySelectorAll('a').forEach(function (link) {
+        link.addEventListener('click', function () {
+          menu.classList.remove('open');
+          btn.setAttribute('aria-expanded', 'false');
+          icMenu.style.display = 'block';
+          icX.style.display = 'none';
+        });
+      });
+    })();
+
+    (function () {
+      function copyText(text, statusEl, successText) {
+        function done() {
+          if (!statusEl) return;
+          statusEl.textContent = successText;
+          setTimeout(function () { statusEl.textContent = ''; }, 2200);
+        }
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(done).catch(function () {
+            fallbackCopy(text);
+            done();
+          });
+        } else {
+          fallbackCopy(text);
+          done();
+        }
+      }
+      function fallbackCopy(text) {
+        var area = document.createElement('textarea');
+        area.value = text;
+        area.setAttribute('readonly', '');
+        area.style.position = 'fixed';
+        area.style.left = '-9999px';
+        document.body.appendChild(area);
+        area.select();
+        try { document.execCommand('copy'); } catch (_) {}
+        document.body.removeChild(area);
+      }
+
+      var layers = {
+        heritage: {
+          title: '世界遗产线索',
+          items: ['清晨先看大佛与三江同框，避开午后人潮。', '午后回到嘉州老城，让江风、茶馆与坡道接住行程。', '傍晚沿江边走，等城市灯火慢慢亮起来。']
+        },
+        craft: {
+          title: '非遗手作线索',
+          items: ['把竹编、茶汤、木刻纹样放在上午，手作体验更从容。', '在老街寻找器物店和茶铺，让旅行有可带走的触感。', '给体验课预留弹性时间，不把非遗当成打卡。']
+        },
+        mountain: {
+          title: '山城慢游线索',
+          items: ['峨眉适合单独留出半天到一天，不要和大佛硬挤。', '天气好时上山看云海，天气转雨时回城吃跷脚牛肉。', '把山色、江岸、钵钵鸡和夜市麻辣烫拆开，旅程会更松弛。']
+        }
+      };
+      var layerCard = document.getElementById('layer-card');
+      var layerTabs = Array.prototype.slice.call(document.querySelectorAll('.layer-tab'));
+      function renderLayer(key) {
+        var layer = layers[key];
+        if (!layer || !layerCard) return;
+        layerCard.innerHTML = '<h4>' + layer.title + '</h4><ul>' + layer.items.map(function (item) {
+          return '<li>' + item + '</li>';
+        }).join('') + '</ul>';
+      }
+      layerTabs.forEach(function (tab) {
+        tab.addEventListener('click', function () {
+          var key = tab.getAttribute('data-layer');
+          layerTabs.forEach(function (item) {
+            var active = item === tab;
+            item.classList.toggle('active', active);
+            item.setAttribute('aria-selected', active ? 'true' : 'false');
+          });
+          renderLayer(key);
+        });
+      });
+
+      var routes = {
+        day: {
+          title: '大佛江岸线',
+          intro: '适合第一次抵达乐山，用一天看见城市最清晰的山水骨架。',
+          steps: [
+            ['上午', '大佛景区与三江口', '先看崖壁、江面和佛像的整体关系。'],
+            ['中午', '嘉州老城', '用豆腐脑、甜皮鸭或钵钵鸡接住午间节奏。'],
+            ['傍晚', '江边步道', '等风、等灯、等城市从白天转入夜色。']
+          ]
+        },
+        slow: {
+          title: '山城两日慢游线',
+          intro: '适合不赶时间的周末，把世界遗产、老城烟火和峨眉山色分开享受。',
+          steps: [
+            ['第一天上午', '大佛与江岸', '从三江口开始，再进入景区看崖壁细节。'],
+            ['第一天夜里', '苏稽与老城', '把跷脚牛肉、甜皮鸭、钵钵鸡、油炸和麻辣烫排成步行食单，第二天清晨再补豆腐脑。'],
+            ['第二天', '峨眉山色', '看天气决定上山深度，回城后用茶馆收尾。']
+          ]
+        },
+        deep: {
+          title: '三日深游手册',
+          intro: '适合文旅宣传和深度体验，把乐山当作一座可以慢慢阅读的城市。',
+          steps: [
+            ['第一天', '遗产与江城', '大佛、三江、江边茶馆构成第一层城市印象。'],
+            ['第二天', '峨眉与寺院', '把山路、云海、寺院屋檐和素食体验留足时间。'],
+            ['第三天', '非遗与食味', '选择一项手作体验，再用钵钵鸡、甜皮鸭、油炸、麻辣烫和苏稽跷脚牛肉收束。']
+          ]
+        },
+        family: {
+          title: '亲子轻行路线',
+          intro: '适合带老人或孩子，减少长距离步行，把休息点设计进路线。',
+          steps: [
+            ['上午', '江岸轻游', '选择视野开阔的观景点，避免连续爬坡。'],
+            ['午后', '茶馆休整', '用茶馆、豆腐脑或甜皮鸭做节奏缓冲。'],
+            ['傍晚', '老城晚餐', '选择步行距离短的钵钵鸡、跷脚牛肉或麻辣烫组合，不把夜游拖太晚。']
+          ]
+        },
+        night: {
+          title: '入夜烟火线',
+          intro: '适合把食味作为旅行主题，从江边灯火一路吃进街巷深处。',
+          steps: [
+            ['傍晚', '江边看灯', '从水面反光和桥影开始，等夜色把城市压低。'],
+            ['晚餐', '苏稽热汤', '用跷脚牛肉打开夜游，再补一份甜皮鸭。'],
+            ['夜里', '老城散步', '从钵钵鸡到油炸串串，再用一锅麻辣烫把热气慢慢收住。']
+          ]
+        }
+      };
+      var card = document.getElementById('route-card');
+      var routeStatus = document.getElementById('route-status');
+      var routeTabs = Array.prototype.slice.call(document.querySelectorAll('.route-tab'));
+      var currentRoute = 'day';
+      function routeText(route) {
+        return route.title + '：' + route.intro + ' ' + route.steps.map(function (step) {
+          return step[0] + '到' + step[1] + '，' + step[2];
+        }).join(' ');
+      }
+      function renderRoute(key) {
+        var route = routes[key];
+        if (!route || !card) return;
+        currentRoute = key;
+        card.innerHTML = '<div class="route-card-head"><div><h3>' + route.title + '</h3><p>' + route.intro + '</p></div><button class="btn-dark" type="button" id="copy-route">复制路线</button></div><ul class="route-steps">' + route.steps.map(function (step) {
+          return '<li><span class="step-time">' + step[0] + '</span><span><b class="step-place">' + step[1] + '</b>' + step[2] + '</span></li>';
+        }).join('') + '</ul><div class="copy-status" id="route-status" aria-live="polite"></div>';
+        routeStatus = document.getElementById('route-status');
+      }
+      routeTabs.forEach(function (tab) {
+        tab.addEventListener('click', function () {
+          var key = tab.getAttribute('data-route');
+          if (!routes[key]) return;
+          routeTabs.forEach(function (item) {
+            var active = item === tab;
+            item.classList.toggle('active', active);
+            item.setAttribute('aria-selected', active ? 'true' : 'false');
+          });
+          renderRoute(key);
+        });
+      });
+      document.addEventListener('click', function (event) {
+        var copyRoute = event.target.closest && event.target.closest('#copy-route');
+        if (copyRoute) copyText(routeText(routes[currentRoute]), routeStatus, '路线已复制，可粘贴到备忘录。');
+      });
+
+      var buildPlan = document.getElementById('build-plan');
+      var copyPlan = document.getElementById('copy-plan');
+      var planOutput = document.getElementById('plan-output');
+      var planStatus = document.getElementById('plan-status');
+      var interestInputs = Array.prototype.slice.call(document.querySelectorAll('.interest-chip input'));
+      function buildManualText() {
+        var values = interestInputs.filter(function (input) { return input.checked; }).map(function (input) { return input.value; });
+        if (!values.length) values = ['大佛江岸', '嘉州老城'];
+        var open = '我想围绕' + values.join('、') + '安排乐山行程：';
+        var middle = values.indexOf('峨眉云海') >= 0 ? '把峨眉单独留出半天以上，避免和大佛同日赶路；' : '上午看大佛与三江口，中午进入嘉州老城吃豆腐脑、甜皮鸭或钵钵鸡；';
+        var craft = values.indexOf('非遗手作') >= 0 ? '下午安排茶汤、竹编或器物体验；' : '下午留给江边茶馆和老街散步；';
+        var food = values.indexOf('烟火美食') >= 0 ? '把钵钵鸡、油炸、豆腐脑、跷脚牛肉、甜皮鸭和麻辣烫按早午晚分开，不把所有美食挤进一顿。' : '傍晚沿江看灯，留一段不赶路的空白。';
+        return open + middle + craft + food;
+      }
+      function refreshManual() {
+        if (planOutput) planOutput.textContent = buildManualText();
+      }
+      interestInputs.forEach(function (input) { input.addEventListener('change', refreshManual); });
+      if (buildPlan) buildPlan.addEventListener('click', refreshManual);
+      if (copyPlan) copyPlan.addEventListener('click', function () {
+        copyText(planOutput ? planOutput.textContent : '', planStatus, '手册已复制。');
+      });
+
+      var checks = Array.prototype.slice.call(document.querySelectorAll('.check-item input'));
+      var checkSummary = document.getElementById('check-summary');
+      function updateChecks() {
+        var count = checks.filter(function (input) { return input.checked; }).length;
+        checks.forEach(function (input) {
+          var label = input.closest('.check-item');
+          if (label) label.classList.toggle('done', input.checked);
+        });
+        if (checkSummary) {
+          checkSummary.textContent = '已完成 ' + count + ' 项，' + (count >= 3 ? '这趟行程已经有比较稳的出发准备。' : '建议至少完成 3 项再出发。');
+        }
+      }
+      checks.forEach(function (input) { input.addEventListener('change', updateChecks); });
+      updateChecks();
+    })();
+  </script>
+</body>
+</html>
